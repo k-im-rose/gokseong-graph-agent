@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>스키마 변경 전후 비교</title>
+<style>
+body{margin:0;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#222;background:#fafafa}
+header{padding:14px 24px 0}
+h1{font-size:22px;margin:0 0 4px} p{margin:2px 0;color:#555;font-size:14px}
+nav{padding:10px 24px 0;display:flex;gap:8px}
+nav button{font:inherit;font-size:15px;padding:8px 14px;border:1px solid #bbb;border-bottom:none;border-radius:8px 8px 0 0;background:#eee;cursor:pointer}
+nav button[aria-selected=true]{background:#fff;font-weight:700;border-color:#888}
+section{display:none;background:#fff;border-top:1px solid #888}
+section.on{display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pair div{border-right:1px solid #ddd}
+.pair h2{font-size:15px;margin:0;padding:8px 16px;background:#f3f3f3;border-bottom:1px solid #ddd}
+iframe{width:100%;height:calc(100vh - 190px);min-height:520px;border:0}
+@media (max-width:1100px){.pair{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>스키마 변경 전후 비교 (곡성 확인 문항)</h1>
+<p>탭을 눌러 문항을 고르세요. 왼쪽이 바꾸기 전, 오른쪽이 바꾼 뒤입니다. 선이나 노드에 마우스를 올리면 자세한 정보가 보입니다.</p></header>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="q12">문항 1·2 청룡영화상 2016</button>
+<button role="tab" aria-selected="false" data-t="q3">문항 3 일광 역 배우</button>
+<button role="tab" aria-selected="false" data-t="q4">문항 4 나홍진 연도별 수상</button>
+</nav>
+<section id="q12" class="on"><div class="pair"><div><h2>바꾸기 전</h2><iframe src="before_q12.html"></iframe></div><div><h2>바꾼 뒤</h2><iframe src="after_q12.html"></iframe></div></div></section>
+<section id="q3"><div class="pair"><div><h2>바꾸기 전</h2><iframe src="before_q3.html"></iframe></div><div><h2>바꾼 뒤</h2><iframe src="after_q3.html"></iframe></div></div></section>
+<section id="q4"><div class="pair"><div><h2>바꾸기 전</h2><iframe src="before_q4.html"></iframe></div><div><h2>바꾼 뒤</h2><iframe src="after_q4.html"></iframe></div></div></section>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  // 숨겨져 있던 탭의 그래프를 다시 화면에 맞춘다
+  document.querySelectorAll('#'+b.dataset.t+' iframe').forEach(f=>{try{f.contentWindow.dispatchEvent(new Event('resize'))}catch(e){}});
+}));
+</script></body></html>
