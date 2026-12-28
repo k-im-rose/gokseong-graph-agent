@@ -76,6 +76,7 @@ document.getElementById('go').onclick=async()=>{
     edges.push({from:e.h,to:e.t,label:e.label,arrows:'to',font:{size:11,strokeWidth:4,strokeColor:'#fff'},color:'#8A8F98',smooth:{type:'continuous'}});});
   new vis.Network(document.getElementById('net'),{nodes:Object.values(nodes),edges:edges},{physics:{solver:'forceAtlas2Based',stabilization:{iterations:200}},interaction:{hover:true}});
 };
+const P=new URLSearchParams(location.search);if(P.get('q')){document.getElementById('q').value=P.get('q');if(P.get('g'))document.getElementById('g').value=P.get('g');document.getElementById('go').click();}
 </script></body></html>"""
 
 
